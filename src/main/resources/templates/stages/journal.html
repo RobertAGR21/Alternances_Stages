@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="fragments/layout :: head('Journal de stage')"></head>
+<body class="bg-light">
+
+<nav th:replace="fragments/layout :: navbar"></nav>
+<div th:replace="fragments/layout :: alerts"></div>
+
+<div class="container pb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">Journal hebdomadaire de stage</h2>
+            <div class="text-muted small" th:text="${stage.sujet + ' — ' + (stage.etudiant != null ? stage.etudiant.matricule : '')}">Stage</div>
+        </div>
+        <a th:href="@{/stages/{id}(id=${stage.id})}" class="btn btn-outline-secondary btn-sm">← Retour au stage</a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white fw-bold">Entrées enregistrées</div>
+                <div class="card-body">
+                    <div th:each="entry : ${entrees}" class="border-bottom pb-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="badge bg-primary" th:text="'Semaine ' + ${entry.semaineNumero}">Semaine 1</span>
+                            <small class="text-muted"
+                                   th:text="${entry.dateDebutSemaine != null ? 'Début : ' + #temporals.format(entry.dateDebutSemaine, 'dd/MM/yyyy') : ''}">-</small>
+                        </div>
+                        <p class="mb-1" style="white-space: pre-line;" th:text="${entry.resumeActivites}">Activités</p>
+                        <div class="small text-success" th:if="${entry.competencesAcquises != null and !#strings.isEmpty(entry.competencesAcquises)}">
+                            <strong>Compétences :</strong> <span th:text="${entry.competencesAcquises}"></span>
+                        </div>
+                        <div class="small text-warning-emphasis" th:if="${entry.difficultes != null and !#strings.isEmpty(entry.difficultes)}">
+                            <strong>Difficultés :</strong> <span th:text="${entry.difficultes}"></span>
+                        </div>
+                    </div>
+                    <div th:if="${#lists.isEmpty(entrees)}" class="text-muted text-center py-4">
+                        Aucune entrée hebdomadaire enregistrée pour ce stage.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white fw-bold">Ajouter une semaine</div>
+                <div class="card-body">
+                    <form th:action="@{/stages/{stageId}/journal(stageId=${stage.id})}"
+                          th:object="${journalForm}" method="post">
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-5">
+                                <label for="semaineNumero" class="form-label">N° semaine</label>
+                                <input type="number" id="semaineNumero" th:field="*{semaineNumero}" min="1" max="60"
+                                       class="form-control" th:classappend="${#fields.hasErrors('semaineNumero')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{semaineNumero}">Erreur</div>
+                            </div>
+                            <div class="col-md-7">
+                                <label for="dateDebutSemaine" class="form-label">Début de semaine</label>
+                                <input type="date" id="dateDebutSemaine" th:field="*{dateDebutSemaine}"
+                                       class="form-control" th:classappend="${#fields.hasErrors('dateDebutSemaine')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{dateDebutSemaine}">Erreur</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="resumeActivites" class="form-label">Résumé des activités</label>
+                            <textarea id="resumeActivites" rows="4" th:field="*{resumeActivites}"
+                                      class="form-control" th:classappend="${#fields.hasErrors('resumeActivites')} ? 'is-invalid'"></textarea>
+                            <div class="invalid-feedback" th:errors="*{resumeActivites}">Erreur</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="competencesAcquises" class="form-label">Compétences acquises</label>
+                            <input type="text" id="competencesAcquises" th:field="*{competencesAcquises}" class="form-control">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="difficultes" class="form-label">Difficultés rencontrées</label>
+                            <input type="text" id="difficultes" th:field="*{difficultes}" class="form-control">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Enregistrer l'entrée</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="fragments/layout :: scripts"></th:block>
+</body>
+</html>

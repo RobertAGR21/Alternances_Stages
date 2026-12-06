@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="fragments/layout :: head('Déposer une candidature')"></head>
+<body class="bg-light">
+
+<nav th:replace="fragments/layout :: navbar"></nav>
+<div th:replace="fragments/layout :: alerts"></div>
+
+<div class="container pb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="mb-4">Déposer une candidature</h3>
+
+                    <form th:action="@{/candidatures/postuler}"
+                          th:object="${candidatureForm}"
+                          method="post"
+                          enctype="multipart/form-data">
+
+                        <div class="mb-3">
+                            <label for="offreId" class="form-label">Offre de stage / alternance</label>
+                            <select id="offreId" th:field="*{offreId}" class="form-select"
+                                    th:classappend="${#fields.hasErrors('offreId')} ? 'is-invalid'">
+                                <option value="">-- Choisir une offre --</option>
+                                <option th:each="o : ${offres}"
+                                        th:value="${o.id}"
+                                        th:text="${o.titre + ' (' + o.domaine + ' - ' + o.dureeSemaines + ' sem.)'}">Offre</option>
+                            </select>
+                            <div class="invalid-feedback" th:errors="*{offreId}">Erreur</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="cvFile" class="form-label">Curriculum Vitae (CV)</label>
+                            <input type="file" id="cvFile" th:field="*{cvFile}" class="form-control"
+                                   accept=".pdf,.doc,.docx"
+                                   th:classappend="${#fields.hasErrors('cvFile')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{cvFile}">Erreur</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="messageMotivation" class="form-label">Message de motivation</label>
+                            <textarea id="messageMotivation" rows="4" th:field="*{messageMotivation}"
+                                      class="form-control" placeholder="Présentez votre motivation et vos compétences..."></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a th:href="@{/candidatures}" class="btn btn-outline-secondary">Annuler</a>
+                            <button type="submit" class="btn btn-primary">Envoyer la candidature</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="fragments/layout :: scripts"></th:block>
+</body>
+</html>

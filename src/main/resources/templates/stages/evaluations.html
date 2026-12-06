@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="fragments/layout :: head('Évaluations du stage')"></head>
+<body class="bg-light">
+
+<nav th:replace="fragments/layout :: navbar"></nav>
+<div th:replace="fragments/layout :: alerts"></div>
+
+<div class="container pb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">Évaluations du stage</h2>
+            <div class="text-muted small" th:text="${stage.sujet + ' — Statut : ' + stage.statut}">Stage</div>
+        </div>
+        <a th:href="@{/stages/{id}(id=${stage.id})}" class="btn btn-outline-secondary btn-sm">← Retour au stage</a>
+    </div>
+
+    <div class="alert alert-info small">
+        Règle métier (R3) : un stage ne peut être évalué qu'une fois terminé (statut <strong>TERMINE</strong> ou date de fin dépassée).
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white fw-bold">Évaluations enregistrées</div>
+                <div class="card-body">
+                    <div th:each="ev : ${evaluations}" class="border-bottom pb-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="badge bg-success" th:text="${ev.typeEvaluateur}">TYPE</span>
+                            <small class="text-muted"
+                                   th:text="${ev.dateEvaluation != null ? #temporals.format(ev.dateEvaluation, 'dd/MM/yyyy HH:mm') : ''}">Date</small>
+                        </div>
+                        <div class="mb-1">
+                            <strong>Note technique :</strong> <span th:text="${ev.noteTechnique} + '/20'">-</span> |
+                            <strong>Note comportement :</strong> <span th:text="${ev.noteComportement} + '/20'">-</span>
+                        </div>
+                        <p class="mb-0" style="white-space: pre-line;" th:text="${ev.commentaire}">Commentaire</p>
+                    </div>
+                    <div th:if="${#lists.isEmpty(evaluations)}" class="text-muted text-center py-4">
+                        Aucune évaluation enregistrée pour ce stage.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white fw-bold">Nouvelle évaluation</div>
+                <div class="card-body">
+                    <form th:action="@{/stages/{stageId}/evaluations(stageId=${stage.id})}"
+                          th:object="${evaluationForm}" method="post">
+
+                        <div class="mb-3">
+                            <label for="typeEvaluateur" class="form-label">Type d'évaluateur</label>
+                            <select id="typeEvaluateur" th:field="*{typeEvaluateur}" class="form-select"
+                                    th:classappend="${#fields.hasErrors('typeEvaluateur')} ? 'is-invalid'">
+                                <option value="">-- Choisir --</option>
+                                <option th:each="t : ${typesEvaluateurs}" th:value="${t}" th:text="${t}">TYPE</option>
+                            </select>
+                            <div class="invalid-feedback" th:errors="*{typeEvaluateur}">Erreur</div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="noteTechnique" class="form-label">Note technique (/20)</label>
+                                <input type="number" step="0.5" min="0" max="20" id="noteTechnique"
+                                       th:field="*{noteTechnique}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('noteTechnique')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{noteTechnique}">Erreur</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="noteComportement" class="form-label">Note comportement (/20)</label>
+                                <input type="number" step="0.5" min="0" max="20" id="noteComportement"
+                                       th:field="*{noteComportement}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('noteComportement')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{noteComportement}">Erreur</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="commentaire" class="form-label">Appréciation / commentaire</label>
+                            <textarea id="commentaire" rows="4" th:field="*{commentaire}"
+                                      class="form-control" th:classappend="${#fields.hasErrors('commentaire')} ? 'is-invalid'"></textarea>
+                            <div class="invalid-feedback" th:errors="*{commentaire}">Erreur</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">Enregistrer l'évaluation</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="fragments/layout :: scripts"></th:block>
+</body>
+</html>

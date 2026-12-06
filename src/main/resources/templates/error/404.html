@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="fragments/layout :: head('Ressource introuvable')"></head>
+<body class="bg-light">
+
+<nav th:replace="fragments/layout :: navbar"></nav>
+
+<div class="container py-5">
+    <div class="card border-0 shadow-sm p-4 text-center">
+        <h2 class="text-danger mb-2">404 — Ressource introuvable</h2>
+        <p class="text-muted mb-4" th:text="${messageErreur != null ? messageErreur : 'La page ou la ressource demandée n\'existe pas.'}">Message</p>
+        <div>
+            <a th:href="@{/dashboard}" class="btn btn-primary">Retour au tableau de bord</a>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="fragments/layout :: scripts"></th:block>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="fragments/layout :: head('Affecter un stage')"></head>
+<body class="bg-light">
+
+<nav th:replace="fragments/layout :: navbar"></nav>
+<div th:replace="fragments/layout :: alerts"></div>
+
+<div class="container pb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="mb-4">Affecter un stage et désigner un encadreur</h3>
+
+                    <form th:action="@{/stages/affecter}" th:object="${affectationForm}" method="post">
+
+                        <div class="mb-3">
+                            <label for="candidatureId" class="form-label">Candidature retenue</label>
+                            <select id="candidatureId" th:field="*{candidatureId}" class="form-select"
+                                    th:classappend="${#fields.hasErrors('candidatureId')} ? 'is-invalid'">
+                                <option value="">-- Sélectionner une candidature retenue --</option>
+                                <option th:each="c : ${candidaturesRetenues}"
+                                        th:value="${c.id}"
+                                        th:text="${'#' + c.id + ' - ' + (c.etudiant != null ? c.etudiant.matricule : '') + ' (' + c.offre.titre + ')'}">Candidature</option>
+                            </select>
+                            <div class="invalid-feedback" th:errors="*{candidatureId}">Erreur</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="encadreurId" class="form-label">Encadreur académique</label>
+                            <select id="encadreurId" th:field="*{encadreurId}" class="form-select"
+                                    th:classappend="${#fields.hasErrors('encadreurId')} ? 'is-invalid'">
+                                <option value="">-- Choisir un encadreur --</option>
+                                <option th:each="enc : ${encadreurs}"
+                                        th:value="${enc.id}"
+                                        th:text="${'Encadreur #' + enc.id + (enc.departement != null ? ' (' + enc.departement + ')' : '')}">Encadreur</option>
+                            </select>
+                            <div class="invalid-feedback" th:errors="*{encadreurId}">Erreur</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="sujet" class="form-label">Sujet du stage / de l'alternance</label>
+                            <input type="text" id="sujet" th:field="*{sujet}" class="form-control"
+                                   th:classappend="${#fields.hasErrors('sujet')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{sujet}">Erreur</div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label for="dateDebut" class="form-label">Date de début</label>
+                                <input type="date" id="dateDebut" th:field="*{dateDebut}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('dateDebut')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{dateDebut}">Erreur</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="dateFin" class="form-label">Date de fin</label>
+                                <input type="date" id="dateFin" th:field="*{dateFin}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('dateFin')} ? 'is-invalid'">
+                                <div class="invalid-feedback" th:errors="*{dateFin}">Erreur</div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a th:href="@{/stages}" class="btn btn-outline-secondary">Annuler</a>
+                            <button type="submit" class="btn btn-primary">Valider l'affectation</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="fragments/layout :: scripts"></th:block>
+</body>
+</html>

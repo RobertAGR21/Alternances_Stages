@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="fragments/layout :: head('Tableau de bord')"></head>
+<body class="bg-light">
+
+<nav th:replace="fragments/layout :: navbar"></nav>
+<div th:replace="fragments/layout :: alerts"></div>
+
+<div class="container pb-5">
+    <h2 class="mb-4">Tableau de bord</h2>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="text-muted small">Offres ouvertes</div>
+                    <div class="fs-2 fw-bold text-primary" th:text="${stats['offresOuvertes']}">0</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="text-muted small">Candidatures en attente</div>
+                    <div class="fs-2 fw-bold text-warning" th:text="${stats['candidaturesEnAttente']}">0</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="text-muted small">Stages en cours</div>
+                    <div class="fs-2 fw-bold text-success" th:text="${stats['stagesEnCours']}">0</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="text-muted small">Évaluations enregistrées</div>
+                    <div class="fs-2 fw-bold text-info" th:text="${stats['evaluationsEnregistrees']}">0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white fw-bold">Dernières actions enregistrées</div>
+        <div class="table-responsive">
+            <table class="table table-striped mb-0">
+                <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Acteur</th>
+                    <th>Action</th>
+                    <th>Détails</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="log : ${dernieresActions}">
+                    <td th:text="${#temporals.format(log.dateAction, 'dd/MM/yyyy HH:mm')}">-</td>
+                    <td th:text="${log.acteur}">-</td>
+                    <td><span class="badge bg-secondary" th:text="${log.action}">-</span></td>
+                    <td th:text="${log.details}">-</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(dernieresActions)}">
+                    <td colspan="4" class="text-center text-muted py-3">Aucune action enregistrée pour le moment.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="fragments/layout :: scripts"></th:block>
+</body>
+</html>

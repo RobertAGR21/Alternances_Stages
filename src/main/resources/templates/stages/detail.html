@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="fragments/layout :: head('Détail du stage')"></head>
+<body class="bg-light">
+
+<nav th:replace="fragments/layout :: navbar"></nav>
+<div th:replace="fragments/layout :: alerts"></div>
+
+<div class="container pb-5">
+    <div class="mb-3">
+        <a th:href="@{/stages}" class="btn btn-outline-secondary btn-sm">← Retour aux stages</a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <h2 class="mb-1" th:text="${stage.sujet}">Sujet du stage</h2>
+                    <div class="text-muted small">
+                        Étudiant : <strong th:text="${stage.etudiant != null ? stage.etudiant.matricule : '-'}">-</strong> |
+                        Encadreur : <strong th:text="${stage.encadreur != null ? 'Encadreur #' + stage.encadreur.id : 'Non assigné'}">-</strong> |
+                        Offre : <strong th:text="${stage.offre != null ? stage.offre.titre : '-'}">-</strong>
+                    </div>
+                </div>
+                <span class="badge fs-6"
+                      th:classappend="${stage.statut.name() == 'EN_COURS'} ? 'bg-success' : (${stage.statut.name() == 'TERMINE'} ? 'bg-primary' : 'bg-secondary')"
+                      th:text="${stage.statut}">STATUT</span>
+            </div>
+
+            <p class="mb-4">
+                Période prévue :
+                <strong th:text="${stage.dateDebut != null ? #temporals.format(stage.dateDebut, 'dd/MM/yyyy') : '-'}">-</strong>
+                au
+                <strong th:text="${stage.dateFin != null ? #temporals.format(stage.dateFin, 'dd/MM/yyyy') : '-'}">-</strong>
+            </p>
+
+            <form th:action="@{/stages/{id}/statut(id=${stage.id})}" method="post" class="d-flex align-items-center gap-2 mb-4">
+                <label for="statut" class="form-label m-0 fw-semibold">Changer le statut :</label>
+                <select id="statut" name="statut" class="form-select form-select-sm w-auto">
+                    <option th:each="st : ${statutsStage}"
+                            th:value="${st}"
+                            th:selected="${st == stage.statut}"
+                            th:text="${st}">STATUT</option>
+                </select>
+                <button type="submit" class="btn btn-sm btn-dark">Mettre à jour</button>
+            </form>
+
+            <div class="d-flex gap-2">
+                <a th:href="@{/stages/{id}/journal(id=${stage.id})}" class="btn btn-primary">Journal hebdomadaire</a>
+                <a th:href="@{/stages/{id}/evaluations(id=${stage.id})}" class="btn btn-success">Évaluations</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="fragments/layout :: scripts"></th:block>
+</body>
+</html>
