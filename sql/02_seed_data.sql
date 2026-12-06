@@ -1,5 +1,3 @@
-USE stages_alternance;
-
 INSERT INTO utilisateurs (username, password, role, actif) VALUES
 ('responsable', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'RESPONSABLE_STAGES', TRUE),
 ('entreprise1', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'ENTREPRISE', TRUE),

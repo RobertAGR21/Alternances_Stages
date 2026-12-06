@@ -1,9 +1,3 @@
-CREATE DATABASE IF NOT EXISTS stages_alternance
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
-USE stages_alternance;
-
 CREATE TABLE utilisateurs (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(100) NOT NULL UNIQUE,
