@@ -1,4 +1,4 @@
-﻿package ga.inptic.stages.service;
+package ga.inptic.stages.service;
 
 import ga.inptic.stages.dto.InscriptionDto;
 import ga.inptic.stages.entity.Entreprise;
